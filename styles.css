@@ -1,0 +1,164 @@
+ @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Outfit:wght@100..900&display=swap');
+
+ * {
+     margin: 0;
+     padding: 0;
+     font-family: lato;
+ }
+
+ body {
+     background-color: #2c2b28;
+     color: #ff9800;
+ }
+
+ header {
+     justify-self: center;
+     margin: 40px 10px;
+     padding: 10px;
+ }
+
+ .mainArea {
+     border-radius: 6px;
+     background-color: #286f5d;
+     margin: 15px;
+     padding: 20px;
+     justify-self: center;
+     position: absolute;
+     display: flex;
+ }
+ @media screen and (max-width: 820px){
+   .mainArea{
+    display: revert-layer;
+   } 
+ }
+
+ .mainInSt {
+     display: flex;
+     margin: 5px;
+ }
+
+ .calcArea {
+     height: 250px;
+     width: 350px;
+     margin: 5px;
+     padding: 20px 5px;
+ }
+
+ .priceLabel {
+     margin: 5px;
+     font-size: 13px;
+ }
+
+ #prTxt {
+     font-size: 30px;
+ }
+
+ #itemPrices {
+     height: 20px;
+     padding: 10px;
+     margin: 8px;
+ }
+
+ .btn {
+     height: 43px;
+     margin: 7px;
+     padding: 10px;
+     background-color: #FC3E57;
+     border-radius: 3px;
+     border-style: none;
+     color: white;
+ }
+
+ .btn:hover {
+     background-color: #ff9800;
+ }
+
+ .itemsAdded {
+     height: 73px;
+     width: 190px;
+     margin: 13px 15px 13px 30px;
+     padding: 6px;
+     color: #FC3E57;
+     overflow-y: auto;
+ }
+
+ .itemTxt {
+     font-size: 24px;
+     margin: 17px 5px;
+     width: 70px;
+     height: 50px;
+ }
+
+ .dTxt {
+     font-size: 18px;
+     margin: 5px;
+ }
+
+ .dInput {
+     height: 17px;
+     width: 50px;
+     margin: 6px 5px;
+     padding: 4px 6px;
+ }
+
+ .perSign {
+     margin: 5px 0px;
+     font-size: 20px;
+ }
+
+ .disNt {
+     justify-content: space-around;
+ }
+
+ .resultsArea {
+     border-radius: 6px;
+     height: 250px;
+     width: 350px;
+     margin: 5px;
+     padding: 20px 5px;
+
+ }
+
+ input {
+     all: unset;
+     color: #FC3E57;
+ }
+
+ input::-webkit-outer-spin-button,
+ input::-webkit-inner-spin-button {
+     -webkit-appearance: none;
+     margin: 0;
+ }
+
+ .bgA {
+     background-color: #ede6a4;
+     border-radius: 3px;
+     border-style: none;
+ }
+
+ button.deleteBtn {
+     color: #181718;
+     border-style: none;
+     background-color: #fc3e576e;
+     padding: 0px 4px;
+     border-radius: 2px;
+ }
+
+ button.deleteBtn:hover {
+     background-color: #FC3E57;
+ }
+
+ ::-webkit-scrollbar {
+     display: none;
+ }
+
+ .txt {
+     color: #fc3e57;
+     margin: 25px 20px;
+     display: flex;
+ }
+
+ .output {
+     color: green;
+     margin: 0px 4px;
+ }

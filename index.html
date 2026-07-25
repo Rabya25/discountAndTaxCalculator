@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pricing Calculator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <h2>Discount & Tax Calculator</h2>
+    </header>
+    <main>
+        <div class="mainArea">
+
+
+            <div class="calcArea">
+
+                <div class="price mainInSt">
+
+                    <div class="priceLabel"><label for="itemPrices">Add Item's<br><span id="prTxt">Price</span></label>
+                    </div>
+                    <input type="number" id="itemPrices" class="bgA">
+                    <button id="addBtn" class="btn">Add</button>
+
+                </div>
+                <div class="pricesDisplay mainInSt">
+
+                    <div class="itemsAdded bgA"></div>
+                    <div class="itemTxt">Items Added</div>
+
+                </div>
+                <div class="disNt mainInSt">
+
+                    <div class="disc mainInSt">
+                        <label for="discount" class="dTxt">Discount</label>
+                        <input type="number" id="discount" class="dInput bgA">
+                        <div class="perSign">%</div>
+                    </div>
+                    <div class="Tax mainInSt">
+                        <label for="tax" class="dTxt">Tax</label>
+                        <input type="number" id="tax" class="dInput bgA">
+                        <div class="perSign">%</div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="resultsArea bgA">
+
+            </div>
+
+
+        </div>
+    </main>
+    <script>
+        let pricesArr = [];
+        let priceInput = document.getElementById('itemPrices');
+        let addButton = document.getElementById('addBtn');
+        let container = document.querySelector('.itemsAdded');
+        let outputCont = document.querySelector('.resultsArea');
+        let discountInput = document.getElementById('discount');
+        let taxInput = document.getElementById('tax');
+        
+       discountInput.addEventListener('input', ()=> { updateSubtotal(); });
+       taxInput.addEventListener('input', ()=> { updateSubtotal(); })
+
+        addButton.addEventListener('click', () => {
+            let userPrices = priceInput.value;
+            if (priceInput === '') {
+                return;
+            }
+            pricesArr.push(Number(userPrices));
+            renderPrices();
+            updateSubtotal();
+           
+           priceInput.value = "";
+        }
+    );
+
+    function renderPrices(){
+       container.innerHTML = pricesArr.map((price, index) =>
+           `<span> ${price} </span> 
+           <button class="deleteBtn" onclick = "deleteText(${index})">&times;</button>`).join('') }
+
+     
+        function deleteText(index) {
+           pricesArr.splice(index,1);
+          renderPrices();
+          updateSubtotal();
+          discountCal();
+          taxCal();
+        }
+
+    function updateSubtotal(){
+         let subtotal = pricesArr.reduce((a,b)=> a + b,0 );
+
+         let disc = Number(discountInput.value || 0);
+         let discount = discountCal(disc, subtotal)
+         
+         let tax = Number(taxInput.value || 0);
+         let taxOut = taxCal(tax, discount);
+         
+         outputCont.innerHTML = 
+         ` <div class="txt"> Subtotal : <p class="output">${subtotal}</p> </div> <br>  
+           <div class="txt"> After Discount : <p class="output">${discount}</p> </div> <br> 
+           <div class="txt"> After Tax : <p class="output">${taxOut}</p> </div>  `
+    
+    function discountCal(disc, subtotal){
+      return subtotal - (subtotal*(disc/100)); 
+             
+    }
+    function taxCal(tax, discount){
+      return  discount + (discount*(tax/100));               
+    }
+}
+
+
+
+
+    </script>
+</body>
+
+
+</html>

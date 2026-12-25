@@ -1,5 +1,5 @@
 Discount & Tax Calculator
-A responsive, single-page pricing calculator built with HTML, CSS, and JavaScript. Add multiple item prices, apply a custom discount and tax percentage, and instantly see a live breakdown of your total - no page reloads, no backend required.
+A responsive, single-page pricing calculator built with HTML, CSS, and JavaScript. Add multiple item prices, apply a custom discount and tax percentage, and instantly see a live breakdown of your total - no page reloads, no backend required. <br>
 Features
 
 Dynamic item list
